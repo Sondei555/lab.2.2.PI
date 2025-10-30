@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Завдання 2 — Калькулятор</title>
+<style>
+  input[type=button], input[type=text] {
+    font-size: 20px;
+    margin: 3px;
+  }
+</style>
+</head>
+<body>
+
+<h3>Калькулятор</h3>
+<form name="calc">
+  <input type="text" name="display" id="display" readonly><br>
+  <input type="button" value="7" onclick="add('7')">
+  <input type="button" value="8" onclick="add('8')">
+  <input type="button" value="9" onclick="add('9')">
+  <input type="button" value="/" onclick="add('/')"><br>
+  <input type="button" value="4" onclick="add('4')">
+  <input type="button" value="5" onclick="add('5')">
+  <input type="button" value="6" onclick="add('6')">
+  <input type="button" value="*" onclick="add('*')"><br>
+  <input type="button" value="1" onclick="add('1')">
+  <input type="button" value="2" onclick="add('2')">
+  <input type="button" value="3" onclick="add('3')">
+  <input type="button" value="-" onclick="add('-')"><br>
+  <input type="button" value="0" onclick="add('0')">
+  <input type="button" value="." onclick="add('.')">
+  <input type="button" value="=" onclick="calculate()">
+  <input type="button" value="+" onclick="add('+')"><br>
+  <input type="button" value="C" onclick="clearDisplay()">
+</form>
+
+<script>
+function add(val) {
+  document.calc.display.value += val;
+}
+function calculate() {
+  try {
+    document.calc.display.value = eval(document.calc.display.value);
+  } catch {
+    document.calc.display.value = "Помилка";
+  }
+}
+function clearDisplay() {
+  document.calc.display.value = "";
+}
+</script>
+
+</body>
+</html>
